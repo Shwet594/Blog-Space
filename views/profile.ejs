@@ -1,0 +1,310 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <a href="/logout">LOGOUT</a>
+        <h1>This is my account!!!</h1>
+        <h3>Hello , <%= user.name %></h3>
+        <h5>Create an Post</h5>
+        <form action="/post" method="post">
+            <textarea name="content" placeholder="Whats on ypur mind"></textarea>
+            <input type="submit" value="POST">
+        </form>
+    </div>
+    <div>
+        <h3>Your Post</h3>
+        <div>
+            <% user.posts.reverse().forEach((post)=>{ %>
+                <h4><%= user.username %></h4>
+            <p><%= post.content %></p>
+            <a href="">Like</a>
+            <a href="">Edit</a>
+            <% }) %>
+        </div>
+    </div>
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6 text-gray-800">
+  <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md space-y-6">
+    <a href="/logout" class="text-blue-600 font-semibold hover:underline">LOGOUT</a>
+    <h1 class="text-2xl font-bold">This is my account!!!</h1>
+    <h3 class="text-lg">Hello, <%= user.name %></h3>
+
+    <h5 class="text-md font-semibold mt-4">Create a Post</h5>
+    <form action="/post" method="post" class="space-y-3">
+      <textarea 
+        name="content" 
+        placeholder="What's on your mind" 
+        class="w-full h-24 p-3 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+      ></textarea>
+      <input 
+        type="submit" 
+        value="POST" 
+        class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 cursor-pointer"
+      >
+    </form>
+  </div>
+
+  <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md mt-6 space-y-4">
+    <h3 class="text-xl font-semibold">Your Posts</h3>
+    <div class="space-y-4">
+      <% user.posts.reverse().forEach((post) => { %>
+        <div class="p-4 border border-gray-200 rounded-md">
+          <h4 class="font-semibold text-blue-700"><%= user.username %></h4>
+          <p class="text-gray-700 mb-2"><%= post.content %></p>
+          <div class="space-x-4">
+            <small> <%= post.likes.length %> likes</small>
+            <a href="/Like/<%= post._id %>" class="text-sm text-blue-500 hover:underline">
+                <%= post.likes.indexOf(user._id) === -1 ? "🤍":"" %>
+            </a>
+            <a href="" class="text-sm text-green-500 hover:underline">Edit</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6 text-gray-800">
+
+  <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md space-y-6">
+    <a href="/logout" class="text-blue-600 font-semibold hover:underline">LOGOUT</a>
+    <h1 class="text-2xl font-bold">This is my account!!!</h1>
+    <h3 class="text-lg">Hello, <%= user.name %></h3>
+
+    <h5 class="text-md font-semibold mt-4">Create a Post</h5>
+    <form action="/post" method="post" class="space-y-3">
+      <textarea 
+        name="content" 
+        placeholder="What's on your mind" 
+        class="w-full h-24 p-3 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+      ></textarea>
+      <input 
+        type="submit" 
+        value="POST" 
+        class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 cursor-pointer"
+      >
+    </form>
+  </div>
+
+
+  <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md mt-6 space-y-4">
+    <h3 class="text-xl font-semibold">Your Posts</h3>
+    <div class="space-y-4">
+      <% user.posts.reverse().forEach((post) => { %>
+        <div class="p-4 border border-gray-200 rounded-md">
+          <h4 class="font-semibold text-blue-700"><%= user.username %></h4>
+          <p class="text-gray-700 mb-2"><%= post.content %></p>
+          <div class="flex items-center gap-4 text-sm text-gray-600">
+            <small><%= post.likes.length %> likes</small>
+            <a 
+              href="/Like/<%= post._id %>" 
+              class="text-blue-500 hover:underline"
+            >
+              <%= post.likes.indexOf(user._id) === -1 ? "🤍" : "❤️" %>
+            </a>
+            <a href="/edit/<%= post._id %>" class="text-green-500 hover:underline">Edit</a>
+            <a href="/delete/<%= post._id %>" class="text-green-500 hover:underline">Delete</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile - BlogSpace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-in-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+
+  <!-- Navigation -->
+  <nav class="bg-gray-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+          <a href="/" class="text-2xl font-bold text-purple-400">📝 BlogSpace</a>
+        </div>
+        <div class="flex space-x-4">
+          <a href="/" class="text-gray-300 hover:text-white px-3 py-2 rounded-lg transition duration-300">Home</a>
+          <a href="/blogs" class="text-gray-300 hover:text-white px-3 py-2 rounded-lg transition duration-300">All Blogs</a>
+          <a href="/logout" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition duration-300 transform hover:scale-105">Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="max-w-4xl mx-auto p-6 animate-fade-in">
+    
+    <!-- Profile Header -->
+    <div class="bg-gray-800 p-8 rounded-xl shadow-lg mb-8 animate-slide-up">
+      <div class="flex items-center space-x-6">
+        <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-3xl">
+          <%= user.name.charAt(0).toUpperCase() %>
+        </div>
+        <div>
+          <h1 class="text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-blue-500 bg-clip-text text-transparent mb-2">
+            Welcome back, <%= user.name %>! 👋
+          </h1>
+          <p class="text-gray-400 text-lg">@<%= user.username %> • <%= user.posts.length %> posts</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Post Section -->
+    <div class="bg-gray-800 p-8 rounded-xl shadow-lg mb-8 animate-slide-up">
+      <h2 class="text-2xl font-bold text-purple-400 mb-6">✍️ Create a New Post</h2>
+      <form action="/post" method="post" class="space-y-6">
+        <div>
+          <label for="content" class="block text-sm font-semibold text-gray-300 mb-2">What's on your mind?</label>
+          <textarea 
+            name="content" 
+            id="content"
+            placeholder="Share your thoughts with the world..." 
+            required
+            class="w-full h-32 p-4 bg-gray-700 border border-gray-600 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-white placeholder-gray-400 transition duration-300"
+          ></textarea>
+        </div>
+        <button 
+          type="submit" 
+          class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3 rounded-lg transition duration-300 transform hover:scale-105 shadow-lg"
+        >
+          🚀 Publish Post
+        </button>
+      </form>
+    </div>
+
+    <!-- User Posts Section -->
+    <div class="bg-gray-800 p-8 rounded-xl shadow-lg animate-slide-up">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-purple-400">📚 Your Posts</h2>
+        <span class="text-gray-400 text-sm"><%= user.posts.length %> total posts</span>
+      </div>
+      
+      <% if(user.posts && user.posts.length > 0) { %>
+        <div class="space-y-6">
+          <% user.posts.reverse().forEach((post, index) => { %>
+            <div class="bg-gray-700 p-6 rounded-lg hover:bg-gray-600 transition duration-300 transform hover:scale-105">
+              <!-- Post Header -->
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-white"><%= user.username %></h4>
+                    <p class="text-gray-400 text-sm">Post #<%= post._id.toString().slice(-6) %></p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Post Content -->
+              <div class="text-gray-300 mb-4 leading-relaxed">
+                <%= post.content %>
+              </div>
+              
+              <!-- Post Actions -->
+              <div class="flex items-center justify-between pt-4 border-t border-gray-600">
+                <div class="flex items-center space-x-6">
+                  <div class="flex items-center space-x-2">
+                    <a 
+                      href="/Like/<%= post._id %>" 
+                      class="text-2xl transition duration-300 transform hover:scale-125"
+                    >
+                      <%= post.likes.indexOf(user._id) === -1 ? "🤍" : "❤️" %>
+                    </a>
+                    <span class="text-gray-400 font-semibold"><%= post.likes.length %></span>
+                    <span class="text-gray-500 text-sm">
+                      <%= post.likes.length === 1 ? 'like' : 'likes' %>
+                    </span>
+                  </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                  <a 
+                    href="/edit/<%= post._id %>" 
+                    class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition duration-300 transform hover:scale-105 text-sm font-semibold"
+                  >
+                    ✏️ Edit
+                  </a>
+                  <a 
+                    href="/delete/<%= post._id %>" 
+                    class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition duration-300 transform hover:scale-105 text-sm font-semibold"
+                    onclick="return confirm('Are you sure you want to delete this post?')"
+                  >
+                    🗑️ Delete
+                  </a>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <!-- Empty State -->
+        <div class="text-center py-12">
+          <div class="text-6xl mb-4 opacity-50">📝</div>
+          <h3 class="text-xl font-semibold text-gray-400 mb-2">No posts yet!</h3>
+          <p class="text-gray-500 mb-6">Start sharing your thoughts with your first post.</p>
+          <button 
+            onclick="document.getElementById('content').focus()" 
+            class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 px-6 py-3 rounded-lg font-semibold transition duration-300 transform hover:scale-105"
+          >
+            Write Your First Post
+          </button>
+        </div>
+      <% } %>
+    </div>
+
+  </div>
+
+</body>
+</html>
