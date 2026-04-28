@@ -108,7 +108,7 @@ app.post("/login",async(req,res)=>{
       return res.redirect("/login");  // ✅ RETURN stops the function
     }
     try {
-      let data = jwt.verify(req.cookies.token,"shhhh");
+      let data = jwt.verify(req.cookies.token,process.env.JWT_SECRET);
       req.user = data;
       next();  // ✅ Only runs if user is logged in
     } catch(err) {
